@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"     content="width=device-width, initial-scale=1.0">
+       <title>WhatsApp Style Chat</title>
+        <link rel="stylesheet"     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Pacifico&family=Great+Vibes&family=Satisfy&display=swap" rel="stylesheet">
+
+        <style>
+            .navbar-brand{
+                font-family: 'Pacifico', cursive;
+                font-size: 2rem;
+                font-weight: bolder;
+            }
+            .tops{
+                display: flex;
+                flex-direction: row;
+                margin: 24% 2% 0;
+                justify-content: center;
+                align-items: center;
+            }
+            p{
+                font-family: 'Pacifico', cursive;
+                font-size: 3rem;
+                font-weight: bold;
+            }
+            .jamb-logo{
+                width: 32%;
+                height: 32%;
+            }
+            .contain {
+        background: url(chat.png);
+        border-radius: 8px;
+        box-shadow: 0 0 20px;
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        height: 300px;
+     }
+    h4{
+        text-align: center;
+        background: #0e3204e6;
+        border-radius: 8px 8px 0px 0px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        margin: 0px;
+    }
+    .top {
+        flex: 1;
+        
+        overflow-y: auto;
+    }
+    .bottom {
+        border: 1px none;
+        background: #ededed;
+        padding: 8px;
+        border-radius: 0 0 8px 8px;
+        margin-bottom: 0px;
+    }
+    .text {
+        padding: 12px 32px 12px 12px;
+        border-radius: 24px;
+        border: none;
+        margin-right: 4px;
+    }
+    .send {
+        padding: 13px;
+        border-radius: 24px;
+        border: none;
+        background: #0e3204e6;
+        color: black;
+    }
+    .chat-message {
+    background: white;
+    margin-top: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    margin-left: 50px;
+    padding: 12px;
+    border-radius: 24px;
+    color: black;
+  }
+  .bot{
+    margin-top: 8px;
+    margin-right: 52px;
+    
+    margin-left: 8px;
+    background: #739e4f;
+    
+  }
+  .fa-phone {
+    background-color: green;
+    color: white;
+    padding: 40px;
+    border-radius: 50%;
+}
+.phone{
+    font-size: 2.5rem;
+}
+.int{
+    font-size: 1.5rem;
+    color: blue;
+}
+    
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+          <div class="container">
+            <a class="navbar-brand" href="one.html">One-on-One Tutorial</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="cbt1.html">CBT Mode</a></li>
+                
+              </ul>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="tops">
+            <img class="jamb-logo" src="jamb.png" alt="">
+            <p>TUTORIAL MASTER</p>
+        </div>
+        
+        <p class="int m-4">You can chat with Tutorial Master One-on-One</p>
+        <div class="contain">
+            <h4>Whatsapp chat</h4>
+            <div class="top"></div>
+            <div class="bottom">
+                <input type="text" placeholder="Type a message" class="text">
+                <button onclick="sendMessage()" class="send">➤</button>
+            </div>
+        </div>
+        
+        <p class="int m-4">Or call</p>
+        <div class="d-flex flex-row align-items-center m-4">
+            <div class="phone-icon">
+                <i class="fas fa-phone"></i>
+            </div>
+
+            <div class="mt-5">
+                <a href="tel:09068359935" class="phone fw-bold">09068359935</a>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            const contain = document.querySelector('.contain');
+  const tops = document.querySelector('.top');
+  const send = document.querySelector('.send');
+  const text = document.querySelector('.text');
+  
+  const botBrain = [
+    {
+      intent: "greeting",
+      keywords: ["hi", "hello", "hey"],
+      responses: [
+        "Hi 👋",
+        "Hello there 😄",
+        "Hey! How can I help you?"
+      ]
+    },
+    {
+      intent: "how_are_you",
+      keywords: ["how are you", "how are u"],
+      responses: [
+        "I'm doing great 😄",
+        "All good here! How about you?",
+        "I'm just code, but feeling awesome 🤖"
+      ]
+    },
+    {
+      intent: "name",
+      keywords: ["your name", "who are you"],
+      responses: [
+        "I'm your WhatsApp-style chatbot 🤖",
+        "You can call me ChatBot 😄"
+      ]
+    },
+    {
+      intent: "help",
+      keywords: ["help", "what can you do"],
+      responses: [
+        "I can chat with you 😊",
+        "Try saying hello, asking my name, or chatting!"
+      ]
+    },
+    {
+      intent: "bye",
+      keywords: ["bye", "goodbye"],
+      responses: [
+        "Goodbye 👋",
+        "See you later 😄",
+        "Take care!"
+      ]
+    }
+  ];
+  
+  function sendMessage() {
+      const userText = text.value;
+      const div = document.createElement('div');
+      div.className = "chat-message";
+      div.textContent = text.value;
+      tops.appendChild(div);
+      text.value = "";
+      
+      setTimeout(() => {
+      const botMsg = document.createElement('div');
+      botMsg.className = "chat-message bot";
+      botMsg.textContent = getBotReply(userText);
+      tops.appendChild(botMsg);
+    }, 1000);
+  }
+  
+  function getBotReply(message) {
+    message = message.toLowerCase();
+    
+     if (message.includes("hi") || message.includes("hello")) {
+        return "Hi there! 👋";
+    }
+    if (message.includes("how are you") || message.includes("who are you")) {
+        return "I'm just code, but I'm feeling great 😄";
+    } 
+    if (message.includes("what is your name")) {
+        return "I'm just code, but I'm feeling great 😄";
+    }
+    if (message.includes("bye")) {
+        return "Goodbye! 👋";
+    }
+    if (message.includes("i love you")) {
+        return "give ur life to christ";
+    }
+    if (message.includes("bye")) {
+        return "Goodbye! 👋";
+    }
+    return "Okayy 🙂";
+
+    
+ }
+        </script>
+
+    </body>
+</html>

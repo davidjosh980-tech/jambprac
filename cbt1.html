@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"     content="width=device-width, initial-scale=1.0">
+       <title>WhatsApp Style Chat</title>
+        <link rel="stylesheet"     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Pacifico&family=Great+Vibes&family=Satisfy&display=swap" rel="stylesheet">
+
+        <style>
+            .navbar-brand{
+                font-family: 'Pacifico', cursive;
+                font-size: 2rem;
+                font-weight: bolder;
+            }
+            .tops{
+                display: flex;
+                flex-direction: row;
+                margin: 24% 2% 0;
+                justify-content: center;
+                align-items: center;
+            }
+            p{
+                font-family: 'Pacifico', cursive;
+                font-size: 3rem;
+                font-weight: bold;
+            }
+            .jamb-logo{
+                width: 32%;
+                height: 32%;
+            }
+            
+            body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, black, #764ba2);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #15132e;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    header {
+      background: black;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .quiz-container {
+      padding: 30px;
+    }
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option {
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+    .option:hover {
+      background: #f0f4ff;
+      border-color: #4a6cf7;
+    }
+    .option.selected {
+      background: #e0eaff;
+      border-color: #4a6cf7;
+      font-weight: bold;
+    }
+
+    /* Navigation Panel */
+    .nav-panel {
+      background: #f8f9fa;
+      padding: 15px;
+      border-top: 2px solid #4a6cf7;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
+      gap: 8px;
+      max-width: 100%;
+    }
+    .nav-btn {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ddd;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      background: #e9ecef;
+    }
+    .nav-btn.active {
+      background: #4a6cf7;
+      color: white;
+      border-color: #4a6cf7;
+    }
+    .nav-btn.answered {
+      background: #28a745;
+      color: white;
+      border-color: #28a745;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-prev { background: #6c757d; color: white; }
+    .btn-next { background: #4a6cf7; color: white; }
+    .btn-submit { background: #28a745; color: white; font-weight: bold; }
+
+    .progress {
+      height: 8px;
+      background: #ddd;
+      margin: 10px 0 15px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #4a6cf7;
+      width: 0%;
+      transition: width 0.4s;
+    }
+    .timer {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #d9534f;
+      margin-bottom: 15px;
+    }
+    .result {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .score {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #28a745;
+    }
+    
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+          <div class="container">
+            <a class="navbar-brand" href="cbt1.html">CBT Mode</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="one.html">One-on-One Tutorial</a></li>
+                
+              </ul>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="tops">
+            <img class="jamb-logo" src="jamb.png" alt="">
+            <p>TUTORIAL MASTER</p>
+        </div>
+        
+        <div class="container">
+  <header>
+    <h1>WASSCE Mathematics CBT</h1>
+    <p>May/June 2024 • 40 Objective Questions</p>
+  </header>
+
+  <div class="quiz-container" id="quiz">
+    <!-- Questions injected by JavaScript -->
+  </div>
+
+  <!-- Bottom Navigation Panel -->
+  <div class="nav-panel" id="navPanel">
+    <!-- Question buttons will be generated here -->
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result" class="quiz-container result" style="display: none;">
+    <h2>Exam Completed!</h2>
+    <div class="score" id="score">0 / 40</div>
+    <p id="percentage"></p>
+    <p id="remark"></p>
+    <button onclick="restartQuiz()" style="margin-top: 20px; padding: 15px 30px; font-size: 1.1rem;">
+      Restart Quiz
+    </button>
+  </div>
+</div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            const questions = [ /* Same 40 questions as before - kept short for readability */ 
+  {id:1, question:"Gifty, Justina and Frank shared 60 oranges in the ratio 5 : 3 : 7 respectively. How many oranges did Justina receive?", options:["A. 12","B. 16","C. 20","D. 28"]},
+  {id:2, question:"Find the quadratic equation whose roots are 4 and -1.", options:["A. 3x² + x - 2 = 0","B. 3x² - x - 2 = 0","C. 3x² + x + 2 = 0","D. 3x² - x + 2 = 0"]},
+  {id:3, question:"A piece of rod of length 44m is cut to form a rectangular shape such that the ratio of the length to the breadth is 7:4. Find the breadth.", options:["A. 8m","B. 14m","C. 16m","D. 24m"]},
+  {id:4, question:"If the area of ΔMXN is 160cm², calculate the area of ΔLXK.", options:["A. 80cm²","B. 90cm²","C. 100cm²","D. 120cm²"]},
+  {id:5, question:"A ladder 15m long leans against a vertical pole, making an angle of 72° with the horizontal. Calculate, correct to one decimal place, the distance between the foot of the ladder and the pole.",options:["A. 15.6m","B. 14.3m","C. 4.9m","D. 4.6m"]},
+  {id:6, question:"In the diagram, O is the centre of the circle. If OA = 25cm and AB = 40cm, find OH.", options:["A. 15cm","B. 20cm","C. 25cm","D. 30cm"]},
+  {id:7, question:"Given that P is 25m on a bearing of 330° from Q, how far south of P is Q?", options:["A. 12.5m","B. 18.5m","C. 21.7m","D. 25m"]},
+  {id:8, question:"A car valued at $600,000.00 depreciates by 10% each year. What will be the value of the car at the end of two years?", options:["A. $480,000.00","B. $540,000.00","C. $486,000.00","D. $540,000.00"]},
+  {id:9, question:"The length and breadth of a cuboid are 15cm and 8cm respectively. If the volume of the cuboid is 1,560cm³, calculate the total surface area.", options:["A. 976cm²","B. 838cm²","C. 792cm²","D. 746cm²"]},
+  {id:10, question:"The number 1621 was subtracted from 6244 in base x. If the result was 4323, find x.", options:["A. Seven","B. Eight","C. Nine","D. Ten"]},
+  {id:11, question:"Factorise completely: 27x³ - 48y³", options:["A. 3(3x + 4y)(9x² - 12xy + 16y²)","B. 3(3x - 4y)(9x² + 12xy + 16y²)","C. 3(3x + 4y)(9x² + 12xy + 16y²)","D. 3(3x - 4y)(9x² - 12xy + 16y²)"]},
+  {id:12, question:"For what values of x is 3x³ - 16x² - 8x ≥ 7?", options:["A. x ≥ 6","B. x ≥ 8","C. x ≥ 7","D. x ≥ 8"]},
+  {id:13, question:"Multiply 3.4 × 10⁵ by 7.1 × 10⁶ and leave the answer in standard form.", options:["A. 2.414 × 10¹²","B. 2.414 × 10¹¹","C. 2.414 × 10¹³","D. 2.414 × 10¹⁴"]},
+  {id:14, question:"Given that P = {p : 1 < p < 20}, where p is an integer; and R = {r : 0 ≤ r ≤ 25}, where r is a multiple of 4. Find P ∩ R.", options:["A. {4, 8, 12, 16, 20}","B. {4, 8, 12, 16}","C. {4, 8, 12, 16, 20, 24}","D. {4, 8, 10, 16}"]},
+  {id:15, question:"The first term of an Arithmetic Progression (A.P.) is 2 and the last term is 29. If the common difference is 3, how many terms are in the A.P.?", options:["A. 8","B. 9","C. 10","D. 11"]},
+  {id:16, question:"Express in index form: logₐ x + logₐ y = 3.", options:["A. x + y = 3","B. xy = 3","C. x + y = a³","D. xy = a³"]},
+  {id:17, question:"Simplify: (2p - q)² - (p + q)².", options:["A. 3p(p - 2q)","B. 2p(p - 3q)","C. 3p(2p - q)","D. 2p(3p - q)"]},
+  {id:18, question:"If (3 - 4√2)(1 + 3√2) = a + b√2, find the value of b.", options:["A. 5","B. -5","C. -21","D. 21"]},
+  {id:19, question:"Find the time for which $1,250.00 will amount to $2,031.25 at 12.5% per annum simple interest.", options:["A. 2 years","B. 3 years","C. 4 years","D. 5 years"]},
+  {id:20, question:"If log₃(2x - 1) = 5, find the value of x.", options:["A. 8","B. 16","C. 64","D. 122"]},
+  {id:21, question:"The population of a town increases by 3% every year. In the year 2000, the population was 3,000. Find the population in the year 2003.", options:["A. 3,182","B. 3,278","C. 6,591","D. 7,515"]},
+  {id:22, question:"A trader gave a change of ₦540.00 instead of ₦570.00 to a customer. Calculate the percentage error.", options:["A. 5 5/19 %","B. 5 6/19 %","C. 5 7/19 %","D. 5 7/9 %"]},
+  {id:23, question:"An interior angle of a regular polygon is 168°. Find the number of sides of the polygon.", options:["A. 30","B. 24","C. 15","D. 12"]},
+  {id:24, question:"If 3x - 2y = -5 and x + 2y = 9, find the value of (x - y)/(x + y).", options:["A. 5/3","B. 3/5","C. -5/3","D. -3/5"]},
+  {id:25, question:"A variable W varies partly as M and partly inversely as P. Which of the following correctly represents the relation with k₁ and k₂ as constants?", options:["A. W = k₁M / k₂P","B. W = (k₁ + k₂)M / P","C. W = k₁M + k₂/P²","D. W = (k₁ + k₂)M + P"]},
+  {id:26, question:"A cylindrical metallic barrel of height 2.5m and radius 0.245m is closed at one end. Find, correct to one decimal place, the total surface area of the barrel. (Take π = 22/7)", options:["A. 2.1m²","B. 3.5m²","C. 4.0m²","D. 9.4m²"]},
+  {id:27, question:"Make R the subject of the relation V = πl(R² - r²).", options:["A. R = √(V/πl + r²)","B. R = √(V/πl - r²)","C. R = √(V - πl r²)","D. R = √(V + πl r²)"]},
+  {id:28, question:"Consider the following statements: m : Edna is respectful; n : Edna is brilliant. If m ⇒ n, which of the following is valid?", options:["A. \~m ⇒ \~n","B. n ⇒ \~m","C. \~n ⇒ m","D. n ⇒ m"]},
+  {id:29, question:"A number is added to both the numerator and the denominator of the fraction 1/8. If the result is 1/2, find the number.", options:["A. 3","B. 4","C. 5","D. 6"]},
+  {id:30, question:"Two opposite sides of a rectangle is (5x + 3)m and (2x + 9)m. If an adjacent side is (6x - 7)m, find the area of the rectangle.", options:["A. 45","B. 65","C. 125","D. 165"]},
+  {id:31, question:"Ade is tossed once. Find the probability of getting a prime number.", options:["A. 1/2","B. 1/3","C. 1/6","D. 2/3"]},
+  {id:32, question:"The area of a sector of a circle with radius 7cm is 51.3cm². Calculate correct to the nearest whole number the angle of the sector.", options:["A. 60°","B. 120°","C. 150°","D. 180°"]},
+  {id:33, question:"A cliff on the bank of a river is 87m high. About a river is 22m away from the foot of the cliff. Calculate, correct to the nearest degree, the angle of depression of the boat from the top of the cliff.", options:["A. 76°","B. 64°","C. 36°","D. 24°"]},
+  {id:34, question:"The probability that Amaka will pass an examination is 3/4 and that Bala will pass is 2/3. Find the probability that both will pass the examination.", options:["A. 1/2","B. 5/12","C. 1/3","D. 1/4"]},
+  {id:35, question:"Which of the following points lies on the line 3x - 8y = 117?", options:["A. (1,1)","B. (1,-1)","C. (-1,1)","D. (-1,-1)"]},
+  {id:36, question:"Find the range of the following set of numbers: 28, 29, 39, 38, 33, 37, 26, 20, 15 and 25.", options:["A. 22","B. 24","C. 25","D. 27"]},
+  {id:37, question:"The fourth and eighth terms of an Arithmetic Progression are 16 and 40 respectively. Find the common difference.", options:["A. -6","B. 6","C. -2","D. 2"]},
+  {id:38, question:"For what values of y is (y² - 12)/(y - 3) not defined?", options:["A. -3, 1/2","B. -3, 1/2","C. 3, -1/2","D. 3, 1/2"]},
+  {id:39, question:"The time (t) taken to buy fuel at a filling station varies directly as the number of vehicles (V) in a queue and varies inversely as the number of pumps (P) available at the station.", options:["A. relationship between t, P and V","B. time it takes to fuel 50 vehicles at a station with 2 pumps","C. number of pumps required to fuel 40 vehicles in 20 minutes"]},
+  {id:40, question:"A car travelled a distance of (2x + 13)km at 67.5km/h and (5x - 20)km at 72km/h. If the total time for the entire journey was 90 minutes, find the value of x.", options:["A. 3","B. 4","C. 5","D. 6"]}
+];
+
+// ==================== APP VARIABLES ====================
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timeLeft = 90 * 60; // 90 minutes
+let timerInterval;
+
+// DOM Elements
+const quizDiv = document.getElementById('quiz');
+const navPanel = document.getElementById('navPanel');
+const resultDiv = document.getElementById('result');
+
+// Render navigation panel
+function renderNavPanel() {
+  navPanel.innerHTML = '';
+  questions.forEach((_, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.textContent = index + 1;
+    btn.onclick = () => jumpToQuestion(index);
+    
+    // Mark as answered
+    if (userAnswers[index] !== null) {
+      btn.classList.add('answered');
+    }
+    // Mark current question
+    if (index === currentQuestion) {
+      btn.classList.add('active');
+    }
+    
+    navPanel.appendChild(btn);
+  });
+}
+
+// Jump directly to any question
+function jumpToQuestion(index) {
+  currentQuestion = index;
+  renderQuestion();
+  renderNavPanel();
+}
+
+// Render current question
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  
+  let html = `
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+          <div class="container">
+            <a class="navbar-brand" href="cbt1.html">CBT Mode</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="one.html">One-on-One Tutorial</a></li>
+                
+              </ul>
+            </div>
+          </div>
+        </nav>
+        
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="timer">Time Left: <span id="timer">${formatTime(timeLeft)}</span></div>
+    
+    <p><strong>Question ${currentQuestion + 1} of ${questions.length}</strong></p>
+    <div class="question">${q.question}</div>
+    
+    <div class="options">
+  `;
+
+  q.options.forEach((option, i) => {
+    const selected = userAnswers[currentQuestion] === i ? 'selected' : '';
+    html += `
+      <div class="option \( {selected}" onclick="selectAnswer( \){i})">
+        ${option}
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+
+  html += `
+    <div class="navigation">
+      <button class="btn-prev" onclick="prevQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>Previous</button>
+      ${currentQuestion === questions.length - 1 
+        ? `<button class="btn-submit" onclick="submitExam()">Submit Exam</button>` 
+        : `<button class="btn-next" onclick="nextQuestion()">Next</button>`}
+    </div>
+  `;
+
+  quizDiv.innerHTML = html;
+  updateProgressBar();
+  renderNavPanel();
+}
+
+function selectAnswer(index) {
+  userAnswers[currentQuestion] = index;
+  renderQuestion();   // refresh to show selection and update nav panel
+}
+
+function nextQuestion() {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function updateProgressBar() {
+  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  const bar = document.getElementById('progressBar');
+  if (bar) bar.style.width = `${progress}%`;
+}
+
+function formatTime(seconds) {
+  const min = Math.floor(seconds / 60);
+  const sec = seconds % 60;
+  return `\( {min}: \){sec < 10 ? '0' : ''}${sec}`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const timerEl = document.getElementById('timer');
+    if (timerEl) timerEl.textContent = formatTime(timeLeft);
+
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  
+  const attempted = userAnswers.filter(a => a !== null).length;
+  const percentage = Math.round((attempted / questions.length) * 100);
+
+  quizDiv.style.display = 'none';
+  navPanel.style.display = 'none';
+  resultDiv.style.display = 'block';
+
+  document.getElementById('score').textContent = `${attempted} / ${questions.length}`;
+  document.getElementById('percentage').innerHTML = `You attempted <strong>${percentage}%</strong> of the questions`;
+
+  let remark = percentage >= 70 ? "Excellent Performance! 🎉" :
+               percentage >= 50 ? "Good Job! Keep Practicing." : "More Practice Needed.";
+  document.getElementById('remark').textContent = remark;
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  timeLeft = 90 * 60;
+  quizDiv.style.display = 'block';
+  navPanel.style.display = 'grid';
+  resultDiv.style.display = 'none';
+  renderQuestion();
+  startTimer();
+}
+
+// Initialize
+function init() {
+  renderQuestion();
+  startTimer();
+}
+
+window.onload = init;
+        </script>
+
+    </body>
+</html>
